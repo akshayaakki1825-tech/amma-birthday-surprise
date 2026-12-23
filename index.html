@@ -1,0 +1,316 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Happy Birthday Amma ❤️</title>
+
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+    <!-- WELCOME SCREEN -->
+    <div id="welcomeScreen">
+        <div class="welcome-card">
+            <div class="welcome-icon">🎂</div>
+
+            <h1>Happy Birthday, Amma!</h1>
+
+            <p>I made a little surprise just for you. 💗</p>
+
+            <button id="openSurprise" type="button">
+                🎁 Open Your Surprise
+            </button>
+        </div>
+    </div>
+
+    <!-- MAIN BIRTHDAY CONTENT -->
+    <main class="container vertical-layout">
+
+        <div class="hearts"></div>
+
+        <!-- SECTION 1: BIRTHDAY WELCOME -->
+        <section class="birthday-section">
+
+            <h1>Happy Birthday Amma ❤️</h1>
+
+            <div class="flower">🌸🌷🌸</div>
+
+            <p>
+                To the most special woman in my life.
+                You are my happiness, my strength
+                and my biggest blessing.
+            </p>
+
+            <button onclick="showSurprise()">
+                Open Your Surprise 🎁
+            </button>
+
+            <h2 id="message"></h2>
+
+            <!-- CAKE -->
+            <div class="cake-section">
+
+                <h2>Make a Wish, Amma! 💗</h2>
+
+                <div class="cake">
+
+                    <div class="candles">
+
+                        <div class="candle">
+                            <div class="flame"></div>
+                        </div>
+
+                        <div class="candle">
+                            <div class="flame"></div>
+                        </div>
+
+                        <div class="candle">
+                            <div class="flame"></div>
+                        </div>
+
+                    </div>
+
+                    <div class="cake-top"></div>
+                    <div class="cake-middle"></div>
+                    <div class="cake-bottom"></div>
+
+                </div>
+
+                <button onclick="blowCandles()">
+                    Blow the Candles 🎂
+                </button>
+
+                <p id="wish"></p>
+
+            </div>
+
+        </section>
+
+        <!-- SECTION 2: PHOTO GALLERY -->
+       
+<section class="gallery-section">
+
+    <h2>Our Beautiful Memories 💗</h2>
+
+    <p class="gallery-intro">
+        My life is beautiful because you are in it, Amma! 🌸
+    </p>
+
+    <div class="photo-gallery">
+
+        <div class="photo-card">
+            <img src="./images/photo1.webp" alt="Memory 1">
+            <h3>My Favourite Person ❤️</h3>
+            <p>My world begins with you.</p>
+        </div>
+
+        <div class="photo-card">
+            <img src="./images/photo2.webp" alt="Memory 2">
+            <h3>Your Loving Hugs 🌷</h3>
+            <p>Your hugs are my safest place.</p>
+        </div>
+
+        <div class="photo-card">
+            <img src="./images/photo3.webp" alt="Memory 3">
+            <h3>Our Happy Moments 💕</h3>
+            <p>My happiest memories.</p>
+        </div>
+
+        <div class="photo-card">
+            <img src="./images/photo4.webp" alt="Memory 4">
+            <h3>Forever Together 🌸</h3>
+            <p>Always my strength.</p>
+        </div>
+
+        <div class="photo-card">
+            <img src="./images/photo5.jpg" alt="Memory 5">
+            <h3>My Beautiful Amma 💗</h3>
+            <p>I love you endlessly.</p>
+        </div>
+
+    </div>
+
+</section>
+
+        <!-- SECTION 3: BIRTHDAY VIDEO -->
+        <section class="video-section">
+
+    <h2>Our Beautiful Journey 💗</h2>
+
+    <video controls playsinline preload="metadata" width="100%">
+        <source src="./video/amma.mp4.mp4" type="video/mp4">
+        Your browser does not support HTML video.
+    </video>
+
+    <p>Every moment with you is special, Amma. ❤️</p>
+
+</section>
+        <!-- SECTION 4: SPECIAL GIFT -->
+        <section class="gift-section">
+
+            <h2>A Special Gift for Amma 💗</h2>
+
+            <button id="giftBox" type="button">
+                🎁
+            </button>
+
+            <p>Tap the gift to open it!</p>
+
+            <div id="giftMessage" hidden>
+
+                <h2>My Greatest Blessing ❤️</h2>
+
+                <p>
+                    Amma, no gift in this world can match
+                    the love you have given me.
+
+                    You are my forever happiness.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- SECTION 5: MEMORY SLIDESHOW -->
+        <section class="memory-slideshow">
+
+            <h2>Our Memory Lane 💕</h2>
+
+            <img
+                id="memoryPhoto"
+                src="./images/photo1.webp"
+                alt="A beautiful memory with Amma"
+            >
+
+            <div class="slide-buttons">
+
+                <button onclick="changePhoto(-1)">
+                    ❮ Previous
+                </button>
+
+                <button onclick="changePhoto(1)">
+                    Next ❯
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- SECTION 6: COUNTDOWN -->
+        <section class="countdown-section">
+
+            <h2>Countdown to Amma's Birthday 💗</h2>
+
+            <p id="countdown"></p>
+
+        </section>
+
+        <!-- SECTION 7: LOVE LETTER -->
+        <section class="letter-section">
+
+            <button id="letterBtn" type="button">
+                💌 Read My Letter
+            </button>
+
+            <div id="birthdayLetter" hidden>
+
+                <h2>Dear Amma ❤️</h2>
+
+                <p>
+                    You are my first home, my biggest blessing,
+                    and the most beautiful part of my life.
+
+                    Thank you for every sacrifice, every hug,
+                    and every moment of unconditional love.
+
+                    Happy Birthday, Amma.
+
+                    I love you forever! 🥹
+                </p>
+
+                <h3>With love, Your Daughter 💗</h3>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- BACKGROUND MUSIC -->
+   <audio id="birthdaySong" loop preload="auto">
+    <source src="./music/birthday.mp3.mp3" type="audio/mpeg">
+</audio>
+    <!-- MUSIC BUTTON -->
+    <button
+        id="musicBtn"
+        type="button"
+        onclick="toggleMusic()"
+        aria-label="Play or pause music"
+    >
+        🎵
+    </button>
+
+    <!-- FINAL SURPRISE SCREEN -->
+    <section id="final-surprise">
+
+        <div class="petals"></div>
+
+        <div class="final-content">
+
+            <div class="heart">❤️</div>
+
+            <p class="small-heading">
+                A LITTLE MESSAGE FROM MY HEART
+            </p>
+
+            <h1>For My Dearest Amma</h1>
+
+            <h2>My First Home, My Forever Love 🌷</h2>
+
+            <div class="flower">
+                🌸 🌹 🌸
+            </div>
+
+            <p class="final-message">
+                No words can ever describe how much you mean to me.
+
+                Thank you for every sacrifice, every hug,
+                every prayer and every little thing you do.
+
+                You are my biggest blessing.
+            </p>
+
+            <h2 class="love-text">
+                I LOVE YOU, AMMA! 🥹❤️
+            </h2>
+
+            <p class="forever">
+                Forever your little child 💗
+            </p>
+
+            <button onclick="showFinalMessage()">
+                One Last Surprise 🎁
+            </button>
+
+            <p id="hidden-message">
+                You are my world, Amma.
+
+                I am so lucky to be your child.
+
+                Happy Birthday! ❤️
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- JAVASCRIPT -->
+    <script src="./script.js"></script>
+
+</body>
+</html>

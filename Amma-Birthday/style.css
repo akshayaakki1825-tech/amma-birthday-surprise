@@ -1,0 +1,936 @@
+
+/* =====================================
+   1. BASIC SETTINGS
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    display: block;
+    overflow-x: hidden;
+
+    font-family: Arial, sans-serif;
+
+    background: linear-gradient(
+        to bottom,
+        #ffe4ec,
+        #fff0f5,
+        #ffd6e7
+    );
+
+    padding: 20px 0;
+}
+
+/* =====================================
+   2. MAIN VERTICAL CONTAINER
+===================================== */
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+
+    width: 100%;
+    max-width: 850px;
+
+    margin: 0 auto;
+    padding: 20px;
+
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+/* Every main section vertically */
+
+.container > section,
+.birthday-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    max-width: 700px;
+
+    padding: 35px 20px;
+    margin: 0 auto;
+
+    background: rgba(255,255,255,0.92);
+    border-radius: 25px;
+
+    box-shadow: 0 5px 25px #e8a6bb;
+    text-align: center;
+}
+
+/* =====================================
+   3. HEADINGS AND TEXT
+===================================== */
+
+h1 {
+    color: #d63384;
+    font-size: 34px;
+    margin-bottom: 25px;
+}
+
+h2 {
+    color: #d63384;
+    font-size: 25px;
+    margin: 20px 0;
+}
+
+h3 {
+    color: #c23870;
+    margin: 12px 0;
+}
+
+p {
+    color: #8b4565;
+    font-size: 18px;
+    line-height: 1.8;
+    margin: 15px 0;
+}
+
+.flower {
+    font-size: 40px;
+    margin: 20px;
+}
+
+/* =====================================
+   4. BUTTON DESIGN
+===================================== */
+
+button {
+    background: #e75480;
+    color: white;
+
+    border: none;
+    padding: 14px 25px;
+
+    border-radius: 30px;
+    font-size: 16px;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #c72c65;
+    transform: scale(1.05);
+}
+
+/* =====================================
+   5. FALLING HEARTS AND FLOWERS
+===================================== */
+
+.hearts {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+    overflow: hidden;
+
+    z-index: 0;
+}
+
+.falling {
+    position: absolute;
+    top: -30px;
+
+    animation: fall 6s linear forwards;
+
+    pointer-events: none;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-30px) rotate(0deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* =====================================
+   6. BIRTHDAY CAKE
+===================================== */
+
+.cake-section {
+    width: 100%;
+    margin-top: 35px;
+    text-align: center;
+}
+
+.cake {
+    margin: 35px auto;
+    position: relative;
+    width: 200px;
+}
+
+.cake-top {
+    background: #ffb6c9;
+    height: 35px;
+    width: 180px;
+
+    border-radius: 50%;
+    margin: auto;
+
+    position: relative;
+    z-index: 2;
+}
+
+.cake-middle {
+    background: #e987ad;
+
+    height: 45px;
+    width: 180px;
+
+    margin: -10px auto 0;
+    border-radius: 10px;
+}
+
+.cake-bottom {
+    background: #d65d91;
+
+    height: 35px;
+    width: 200px;
+
+    margin: -5px auto 0;
+
+    border-radius: 10px 10px 15px 15px;
+}
+
+.candles {
+    display: flex;
+    justify-content: center;
+
+    gap: 25px;
+
+    position: relative;
+    z-index: 3;
+
+    height: 45px;
+}
+
+.candle {
+    width: 9px;
+    height: 38px;
+
+    background: white;
+
+    border: 1px solid #e5a2ba;
+    border-radius: 3px;
+}
+
+.flame {
+    width: 13px;
+    height: 19px;
+
+    background: orange;
+
+    border-radius: 50% 50% 50% 0;
+
+    transform: rotate(-45deg);
+
+    margin: -20px 0 0 -2px;
+
+    animation: glow 0.5s infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        opacity: 0.7;
+    }
+
+    to {
+        opacity: 1;
+        box-shadow: 0 0 12px orange;
+    }
+}
+
+.flame.off {
+    display: none;
+}
+
+#wish {
+    color: #d63384;
+    font-weight: bold;
+}
+
+/* =====================================
+   7. PHOTO GALLERY - ONE BY ONE
+===================================== */
+
+.gallery-section {
+    width: 100%;
+    max-width: 700px;
+
+    margin: 0 auto;
+    padding: 35px 20px;
+
+    text-align: center;
+
+    background: rgba(255,255,255,0.92);
+    border-radius: 25px;
+
+    box-shadow: 0 5px 25px #e8a6bb;
+}
+
+.gallery-intro {
+    margin-bottom: 25px;
+}
+
+.photo-gallery {
+    display: flex !important;
+
+    flex-direction: column !important;
+    align-items: center;
+
+    width: 100%;
+    gap: 35px;
+}
+
+.photo-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    max-width: 350px;
+
+    padding: 15px;
+
+    background: #fff0f6;
+    border-radius: 20px;
+
+    box-shadow: 0 4px 15px #e8a6bb;
+}
+
+.photo-card img {
+    width: 100%;
+    height: auto;
+    max-height: 500px;
+    object-fit: contain;
+    display: block;
+    border-radius: 15px;
+}
+
+.photo-card h3 {
+    margin-top: 15px;
+}
+
+.photo-card p {
+    font-size: 16px;
+}
+
+/* =====================================
+   8. BIRTHDAY VIDEO
+===================================== */
+
+.video-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    max-width: 700px;
+
+    margin: 0 auto;
+    padding: 35px 20px;
+
+    text-align: center;
+
+    background: rgba(255,255,255,0.92);
+    border-radius: 25px;
+
+    box-shadow: 0 5px 25px #e8a6bb;
+}
+
+.video-section video {
+    display: block;
+
+    width: 100%;
+    max-width: 550px;
+
+    height: auto;
+
+    margin: 20px auto;
+
+    border-radius: 20px;
+    box-shadow: 0 5px 20px #e8a6bb;
+}
+
+/* =====================================
+   9. SPECIAL GIFT
+===================================== */
+
+.gift-section {
+    width: 100%;
+    max-width: 700px;
+
+    margin: 0 auto;
+    padding: 35px 20px;
+
+    text-align: center;
+
+    background: rgba(255,255,255,0.92);
+    border-radius: 25px;
+
+    box-shadow: 0 5px 25px #e8a6bb;
+}
+
+#giftBox {
+    font-size: 80px;
+
+    background: transparent;
+    border: none;
+
+    cursor: pointer;
+
+    animation: giftBounce 1.5s infinite;
+}
+
+@keyframes giftBounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+#giftMessage {
+    background: #fff0f6;
+
+    padding: 25px;
+
+    border-radius: 20px;
+
+    width: 100%;
+    max-width: 500px;
+
+    margin: 20px auto;
+
+    box-shadow: 0 5px 20px #e8a6bb;
+}
+
+/* =====================================
+   10. MEMORY SLIDESHOW
+===================================== */
+
+.memory-slideshow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    max-width: 700px;
+
+    margin: 0 auto;
+    padding: 35px 20px;
+
+    text-align: center;
+
+    background: rgba(255,255,255,0.92);
+    border-radius: 25px;
+
+    box-shadow: 0 5px 25px #e8a6bb;
+}
+
+#memoryPhoto {
+    display: block;
+
+    width: 100%;
+    max-width: 350px;
+
+    height: 400px;
+
+    object-fit: contain;
+
+    background: #fff0f6;
+
+    border-radius: 20px;
+
+    box-shadow: 0 5px 20px #e8a6bb;
+}
+
+.slide-buttons {
+    display: flex;
+    justify-content: center;
+
+    gap: 12px;
+
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+/* =====================================
+   11. BIRTHDAY COUNTDOWN
+===================================== */
+
+.countdown-section {
+    width: 100%;
+    max-width: 700px;
+
+    margin: 0 auto;
+    padding: 35px 20px;
+
+    text-align: center;
+
+    background: rgba(255,255,255,0.92);
+    border-radius: 25px;
+
+    box-shadow: 0 5px 25px #e8a6bb;
+}
+
+#countdown {
+    font-size: 24px;
+    font-weight: bold;
+
+    color: #c23870;
+
+    background: #fff0f6;
+
+    padding: 20px;
+
+    border-radius: 20px;
+}
+
+/* =====================================
+   12. LOVE LETTER
+===================================== */
+
+.letter-section {
+    width: 100%;
+    max-width: 700px;
+
+    margin: 0 auto;
+    padding: 35px 20px;
+
+    text-align: center;
+
+    background: rgba(255,255,255,0.92);
+    border-radius: 25px;
+
+    box-shadow: 0 5px 25px #e8a6bb;
+}
+
+#letterBtn {
+    background: #e75480;
+    color: white;
+
+    border: none;
+    border-radius: 30px;
+
+    padding: 15px 25px;
+
+    font-size: 18px;
+    cursor: pointer;
+}
+
+#birthdayLetter {
+    width: 100%;
+    max-width: 600px;
+
+    margin: 25px auto;
+    padding: 25px;
+
+    background: #fff5f8;
+
+    color: #84304d;
+
+    border-radius: 20px;
+
+    box-shadow: 0 5px 20px #e8a6bb;
+
+    line-height: 1.8;
+    text-align: center;
+}
+
+/* =====================================
+   13. BACKGROUND MUSIC BUTTON
+===================================== */
+
+#musicBtn {
+    position: fixed;
+
+    bottom: 20px;
+    right: 20px;
+
+    width: 65px;
+    height: 65px;
+
+    border-radius: 50%;
+
+    padding: 0;
+
+    font-size: 25px;
+
+    background: linear-gradient(
+        135deg,
+        #ff69b4,
+        #ff1493
+    );
+
+    color: white;
+
+    border: 3px solid white;
+
+    box-shadow: 0 0 20px #ff149380;
+
+    z-index: 1000;
+}
+
+#musicBtn.playing {
+    animation: spinMusic 3s linear infinite;
+}
+
+@keyframes spinMusic {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =====================================
+   14. WELCOME SCREEN
+===================================== */
+
+#welcomeScreen {
+    position: fixed;
+    inset: 0;
+
+    z-index: 9999;
+
+    display: grid;
+    place-items: center;
+
+    background: linear-gradient(
+        135deg,
+        #ffe0ef,
+        #e8d5ff
+    );
+
+    padding: 20px;
+}
+
+.welcome-card {
+    width: 100%;
+    max-width: 420px;
+
+    background: white;
+
+    color: #913963;
+
+    text-align: center;
+
+    padding: 32px 24px;
+
+    border-radius: 24px;
+
+    box-shadow: 0 10px 35px #b65b8a33;
+}
+
+.welcome-icon {
+    font-size: 60px;
+}
+
+#openSurprise {
+    background: #d93683;
+
+    color: white;
+
+    border: none;
+    border-radius: 30px;
+
+    padding: 14px 24px;
+
+    font-size: 18px;
+}
+
+/* =====================================
+   15. CONFETTI
+===================================== */
+
+.confetti-piece {
+    position: fixed;
+
+    top: -40px;
+
+    font-size: 25px;
+
+    z-index: 10000;
+
+    pointer-events: none;
+
+    animation: confettiFall 4s linear forwards;
+}
+
+@keyframes confettiFall {
+    from {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* =====================================
+   16. FINAL SURPRISE SCREEN
+===================================== */
+
+#final-surprise {
+    position: relative;
+
+    width: 100%;
+    min-height: 100vh;
+
+    padding: 70px 20px;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    overflow: hidden;
+
+    background: linear-gradient(
+        135deg,
+        #ffe0eb,
+        #fff0f5,
+        #fbd0df
+    );
+
+    font-family: Georgia, serif;
+}
+
+.final-content {
+    position: relative;
+
+    z-index: 2;
+
+    width: 100%;
+    max-width: 650px;
+
+    animation: appear 2s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.heart {
+    font-size: 65px;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+.small-heading {
+    color: #b34b70;
+
+    letter-spacing: 3px;
+
+    font-size: 12px;
+
+    margin-top: 25px;
+}
+
+.final-content h1 {
+    color: #a52d59;
+
+    font-size: clamp(35px, 7vw, 55px);
+
+    margin: 20px 0;
+
+    text-shadow: 0 0 15px white;
+}
+
+.final-content h2 {
+    color: #bd5478;
+    font-size: 23px;
+}
+
+.final-message {
+    color: #704052;
+
+    font-size: 18px;
+
+    line-height: 2;
+
+    margin: 25px auto;
+}
+
+.love-text {
+    color: #d6336c !important;
+
+    animation: textGlow 2s infinite alternate;
+}
+
+@keyframes textGlow {
+    from {
+        text-shadow: 0 0 5px pink;
+    }
+
+    to {
+        text-shadow: 0 0 20px #ff69b4;
+    }
+}
+
+.forever {
+    color: #91435f;
+
+    font-style: italic;
+
+    font-size: 19px;
+
+    margin: 20px;
+}
+
+#final-surprise button {
+    margin-top: 25px;
+
+    padding: 16px 30px;
+
+    border: none;
+    border-radius: 40px;
+
+    background: #d6336c;
+
+    color: white;
+
+    font-size: 17px;
+
+    box-shadow: 0 5px 20px #e9a0ba;
+}
+
+/* =====================================
+   17. MOBILE RESPONSIVE DESIGN
+===================================== */
+
+@media screen and (max-width: 768px) {
+
+    body {
+        padding: 10px 0;
+    }
+
+    .container {
+        width: 100%;
+        padding: 12px;
+        gap: 22px;
+    }
+
+    .container > section,
+    .gallery-section,
+    .video-section,
+    .gift-section,
+    .memory-slideshow,
+    .countdown-section,
+    .letter-section {
+        width: 100%;
+        padding: 25px 15px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    h2 {
+        font-size: 22px;
+    }
+
+    p {
+        font-size: 16px;
+    }
+
+    .photo-card {
+        width: 100%;
+        max-width: 320px;
+    }
+
+    .photo-card img {
+        height: 280px;
+    }
+
+    #memoryPhoto {
+        height: 350px;
+    }
+
+    #countdown {
+        font-size: 19px;
+    }
+
+    #musicBtn {
+        bottom: 15px;
+        right: 15px;
+
+        width: 55px;
+        height: 55px;
+    }
+
+    .welcome-card {
+        width: 90%;
+        padding: 25px 18px;
+    }
+
+    #final-surprise {
+        padding: 45px 15px;
+    }
+
+}
+[hidden] {
+    display: none !important;
+}
+
+#giftMessage,
+#hidden-message {
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 20px;
+    background: #fff0f6;
+    color: #d63384;
+    line-height: 1.8;
+}
